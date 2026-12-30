@@ -1,27 +1,25 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Order Successful</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; background: #f4f7f6; padding: 50px; }
-        .card { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 10px; border-top: 10px solid #28a745; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .pin { background: #fff3cd; color: #856404; padding: 20px; font-size: 2em; font-weight: bold; border-radius: 10px; margin: 20px 0; border: 2px dashed #ffe8a1; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order confirmed</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:420px;margin:auto;padding:16px;background:#1f4d3a;color:#17251d}
+main{background:#fff;padding:20px;border-radius:8px;text-align:center}
+.pin{font-size:48px;letter-spacing:8px;border:2px dashed #1f4d3a;margin:8px 0;padding:8px}
+</style>
 </head>
 <body>
-    <div class="card">
-        <h1 style="color:#28a745;">✅ Order Confirmed</h1>
-        <h2>Order Ref: {{ order.order_ref }}</h2>
-        <div class="pin">
-            <small style="font-size:12px; display:block;">SECRET PIN</small>
-            {{ order.collection_pin }}
-        </div>
-        <p>Please pay <strong>₹{{ order.total_price }}</strong> at the counter.</p>
-        <div style="background:#f8f9fa; padding:15px; text-align:left; border-radius:5px;">
-            <strong>{{ order.student_name }}</strong> (Roll: {{ order.roll_number }}, {{ order.student_class }})<br>
-            Items: {{ order.items }}
-        </div><br>
-        <a href="/" style="padding:10px 20px; background:#007bff; color:white; text-decoration:none; border-radius:5px;">Back to Menu</a>
-    </div>
+<main>
+  <h1>Order #{{ order.order_ref }} confirmed</h1>
+  <p>Secret collection PIN</p>
+  <div class="pin">{{ order.pin }}</div>
+  <p>{{ order.name }}, roll {{ order.roll_no }}, class {{ order.class_section }}</p>
+  <p>{{ order["items"] }}</p>
+  <h2>Total ₹{{ order.total }}</h2>
+  <p>Pay cash at the counter. Take a screenshot of this page.</p>
+  <a href="/">Place another order</a>
+</main>
 </body>
 </html>
