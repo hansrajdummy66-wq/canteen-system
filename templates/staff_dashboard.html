@@ -1,50 +1,48 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Staff Dashboard</title>
-    <style>
-        body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
-        .stats { display: flex; gap: 20px; margin-bottom: 20px; }
-        .stat-box { background: white; padding: 15px; flex: 1; text-align: center; font-weight: bold; border-radius: 8px; }
-        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background: #eee; }
-        .done { background: #d4edda; text-decoration: line-through; color: #666; }
-        .btn { background: #28a745; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff dashboard</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:auto;padding:16px;max-width:1000px}
+.counts{display:flex;gap:12px;flex-wrap:wrap}
+.counts div{background:#1f4d3a;color:#fff;padding:12px 20px;border-radius:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px}
+th,td{border:1px solid #cdd9d1;padding:8px;text-align:left}
+tr.done td{background:#dff0e3;text-decoration:line-through;color:#4d6355}
+</style>
 </head>
 <body>
-    <div style="display:flex; justify-content:space-between; background:#2c3e50; color:white; padding:15px; border-radius:8px; margin-bottom:20px;">
-        <h2 style="margin:0;">👨‍🍳 Order Dashboard</h2>
-        <button onclick="location.reload();" style="cursor:pointer;">↻ Refresh</button>
-    </div>
-
-    <div class="stats">
-        <div class="stat-box" style="border-left:5px solid blue;">Total: {{ total }}</div>
-        <div class="stat-box" style="border-left:5px solid orange;">Pending: {{ pending }}</div>
-        <div class="stat-box" style="border-left:5px solid green;">Done: {{ total - pending }}</div>
-    </div>
-
-    <table>
-        <tr><th>Action</th><th>Ref</th><th>PIN</th><th>Student Info</th><th>Order</th><th>Total</th></tr>
-        {% for order in orders %}
-        <tr class="{% if order.is_completed %}done{% endif %}">
-            <td>
-                {% if not order.is_completed %}
-                <form action="{{ url_for('complete_order', order_id=order.id, key=request.args.get('key')) }}" method="POST">
-                    <button class="btn">✔️ Mark Ready</button>
-                </form>
-                {% else %}
-                <strong style="color:green;">✅ Collected</strong>
-                {% endif %}
-            </td>
-            <td><strong>{{ order.order_ref }}</strong></td>
-            <td><strong style="color:orange;">{{ order.collection_pin }}</strong></td>
-            <td>{{ order.student_name }}<br><small>{{ order.student_class }} | Roll: {{ order.roll_number }}</small></td>
-            <td>{{ order.items }}</td>
-            <td style="color:green; font-weight:bold;">₹{{ order.total_price }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+<h1>Staff dashboard</h1>
+<div class="counts">
+  <div>Total orders: {{ total_orders }}</div>
+  <div>Pending: {{ pending }}</div>
+  <div>Completed: {{ completed }}</div>
+</div>
+<div class="scroll">
+<table>
+  <tr><th>Ref</th><th>PIN</th><th>Student</th><th>Items</th><th>Total</th><th>Action</th></tr>
+  {% for o in orders %}
+  <tr {% if o.status == "Completed" %}class="done"{% endif %}>
+    <td>#{{ o.order_ref }}</td>
+    <td>{{ o.pin }}</td>
+    <td>{{ o.name }} ({{ o.class_section }}, roll {{ o.roll_no }})</td>
+    <td>{{ o["items"] }}</td>
+    <td>₹{{ o.total }}</td>
+    <td>
+      {% if o.status == "Pending" %}
+      <form method="post" action="{{ url_for('complete', order_id=o.id, key=key) }}">
+        <button type="submit">Mark Ready</button>
+      </form>
+      {% else %}Ready{% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
 </body>
 </html>
